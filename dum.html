@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Expense Tracker</title>
+    <link rel="stylesheet" href="dum.css">
+</head>
+<body>
+    <div class="tracker-container">
+        <h1>Monthly Budget Tracker</h1>
+
+        <div class="dashboard">
+            <div class="card income-card">
+                <h3>Monthly Income</h3>
+                <div class="income-display-container">
+                    <span>₹</span><span id="incomeDisplay">0</span>
+                    <button id="editBtn" class="icon-btn">✏️</button>
+                </div>
+                <div id="incomeBox" class="hidden">
+                    <input type="number" id="incomeInput" placeholder="Enter income...">
+                    <div class="box-actions">
+                        <button id="saveBtn" class="btn btn-save">Save</button>
+                        <button id="cancelBtn" class="btn btn-cancel">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card expense-card">
+                <h3>Total Expenses</h3>
+                <p>₹<span id="totalExpenses">0</span></p>
+            </div>
+            <div class="card balance-card">
+                <h3>Remaining Balance</h3>
+                <p>₹<span id="remainingBalance">0</span></p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="section form-section">
+                <h2>Add New Expense</h2>
+                <form id="expenseForm">
+                    <div class="form-group">
+                        <label for="expenseName">Expense Title</label>
+                        <input type="text" id="expenseName" placeholder="e.g., Groceries, Rent" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseAmount">Amount (₹)</label>
+                        <input type="number" id="expenseAmount" placeholder="e.g., 2500" required min="1">
+                    </div>
+                    <button type="submit" class="btn btn-submit">Add Expense</button>
+                </form>
+            </div>
+
+            <div class="section history-section">
+                <h2>Expense Log</h2>
+                <ul id="expenseList">
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script src="dum.js"></script>
+</body>
+</html>
